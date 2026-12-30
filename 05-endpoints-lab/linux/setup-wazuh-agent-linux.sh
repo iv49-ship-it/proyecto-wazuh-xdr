@@ -14,7 +14,7 @@ else
   WAZUH_MANAGER_IP="${2:-${WAZUH_MANAGER_IP:-}}"
 fi
 
-WAZUH_AGENT_VERSION="${WAZUH_AGENT_VERSION:-4.14.11}"
+WAZUH_AGENT_VERSION="${WAZUH_AGENT_VERSION:-5.0.0}"
 OSSEC_CONF="/var/ossec/etc/ossec.conf"
 
 print_usage() {
