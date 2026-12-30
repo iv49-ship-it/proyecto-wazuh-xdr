@@ -1,0 +1,17 @@
+# Limpiar reglas previas si aplica (opcional en entornos dedicados)
+# -D
+
+# Tamaño del buffer para evitar pérdida de eventos bajo carga
+-b 8192
+
+# CU-18 / Monitoreo de ejecución de comandos (execve) - 64 bits y 32 bits
+-a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=4294967295 -k s7_execve
+-a always,exit -F arch=b32 -S execve -F auid>=1000 -F auid!=4294967295 -k s7_execve
+
+# CU-16 / Cambios de permisos (chmod, fchmod, fchmodat)
+-a always,exit -F arch=b64 -S chmod -S fchmod -S fchmodat -F auid>=1000 -F auid!=4294967295 -k s7_chmod
+-a always,exit -F arch=b32 -S chmod -S fchmod -S fchmodat -F auid>=1000 -F auid!=4294967295 -k s7_chmod
+
+# CU-17 / Llamadas BPF (eBPF / carga de programas en kernel)
+-a always,exit -F arch=b64 -S bpf -k s7_bpf
+-a always,exit -F arch=b32 -S bpf -k s7_bpf
